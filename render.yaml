@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: meetmind-api
+    runtime: python
+    rootDir: backend
+    plan: standard # 2 GB RAM recommended for local Whisper + T5 + RoBERTa + BERTopic + FAISS inference
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python -m spacy download en_core_web_sm
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: meetmind-db
+          property: connectionString
+      - key: PROCESSING_MODE
+        value: local
+      - key: WHISPER_MODEL_SIZE
+        value: base
+      - key: WHISPER_COMPUTE_TYPE
+        value: int8
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: CORS_ORIGIN_REGEX
+        value: ^https://.*\.vercel\.app$
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+
+databases:
+  - name: meetmind-db
+    databaseName: meetmind
+    user: meetmind
+    plan: free

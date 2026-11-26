@@ -75,3 +75,12 @@ def test_cross_user_meeting_authorization(client):
 
     # Unauthenticated request rejected
     assert client.get(f"/api/meetings/{meeting_id}").status_code == 401
+
+
+def test_settings_normalizes_render_postgres_urls():
+    from app.core.config import Settings
+
+    s1 = Settings(DATABASE_URL="postgres://user:pass@db.internal:5432/meetmind")
+    s2 = Settings(DATABASE_URL="postgresql://user:pass@db.internal:5432/meetmind")
+    assert s1.DATABASE_URL == "postgresql+psycopg2://user:pass@db.internal:5432/meetmind"
+    assert s2.DATABASE_URL == "postgresql+psycopg2://user:pass@db.internal:5432/meetmind"

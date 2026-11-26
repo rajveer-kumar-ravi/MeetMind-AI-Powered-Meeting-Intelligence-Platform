@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import List
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,9 +26,21 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
+    CORS_ORIGIN_REGEX: str = r"^https://.*\.vercel\.app$"
 
     # Database
     DATABASE_URL: str = "sqlite:///./meetmind.db"
+
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def _normalize_postgres_url(cls, value: str) -> str:
+        """Convert Render/Heroku 'postgres://' or bare 'postgresql://' URLs for SQLAlchemy psycopg2."""
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return "postgresql+psycopg2://" + value[len("postgres://") :]
+            if value.startswith("postgresql://"):
+                return "postgresql+psycopg2://" + value[len("postgresql://") :]
+        return value
 
     # Redis & Celery
     REDIS_URL: str = "redis://localhost:6379/0"

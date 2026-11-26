@@ -29,6 +29,7 @@ Detailed documentation:
 - [System Architecture](docs/ARCHITECTURE.md)
 - [REST API Reference](docs/API.md)
 - [Developer Setup Guide](docs/SETUP.md)
+- [Vercel & Render Deployment Guide](docs/DEPLOY.md)
 - [Public Datasets & Sample Audio](sample_data/DATASETS.md)
 - [Quantitative Evaluation Report](ml/evaluation/EVALUATION_REPORT.md)
 
