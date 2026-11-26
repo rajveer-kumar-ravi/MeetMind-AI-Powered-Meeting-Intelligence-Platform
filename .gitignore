@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.venv/
+venv/
+.env
+uploads/
+faiss_indices/
+node_modules/
+dist/
+coverage/
+.pytest_cache/
+*.tsbuildinfo
+.DS_Store
+ml/models/cache/

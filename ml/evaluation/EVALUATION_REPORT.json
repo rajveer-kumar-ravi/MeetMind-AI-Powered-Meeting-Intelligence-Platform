@@ -1,0 +1,68 @@
+{
+  "evaluated_at": "2026-11-26T16:07:09.529314+00:00",
+  "dataset": "sample_meeting.wav",
+  "diarization_mode": "local_acoustic_clustering",
+  "asr": {
+    "model": "faster-whisper-base",
+    "word_error_rate": 0.1262,
+    "reference_words": 103,
+    "hypothesis_words": 102
+  },
+  "diarization": {
+    "diarization_error_rate": 0.0458,
+    "reference_speakers": 3,
+    "detected_speakers": 3
+  },
+  "summarization": {
+    "model": "philschmid/flan-t5-base-samsum",
+    "rouge1_f1": 0.3947,
+    "rouge2_f1": 0.1892,
+    "rougeL_f1": 0.3684,
+    "generated_summary": "Sarah will write the automated API testing suite and load tests by Friday. Sarah will configure the Docker Compose pipeline and verify from peg audio extraction before next Monday."
+  },
+  "ner": {
+    "precision": 0.4444,
+    "recall": 0.3636,
+    "f1_score": 0.4,
+    "true_positives": 4,
+    "predicted_count": 9,
+    "reference_count": 11
+  },
+  "sentiment_classification": {
+    "sample_count": 15,
+    "accuracy": 0.9333,
+    "macro_precision": 0.9444,
+    "macro_recall": 0.9444,
+    "macro_f1": 0.9394,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        0,
+        5
+      ]
+    ]
+  },
+  "action_item_extraction": {
+    "task_precision": 0.6667,
+    "task_recall": 1.0,
+    "owner_accuracy": 1.0,
+    "deadline_accuracy": 0.5,
+    "predicted_count": 3,
+    "reference_count": 2
+  }
+}

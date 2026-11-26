@@ -1,0 +1,118 @@
+{
+  "audio_file": "sample_meeting.wav",
+  "sample_rate": 16000,
+  "duration_seconds": 42.911,
+  "reference_transcript": "Good morning everyone. Today we need to finalize the backend architecture for MeetMind and confirm our API testing schedule. I reviewed the database benchmarks. PostgreSQL with SQLAlchemy and FAISS vector indexing gave us fast query latency and clean migrations. Great, then we have decided to standardize on PostgreSQL and Redis with Celery for background audio jobs. One concern is that long video uploads over two hundred megabytes slowed down the local worker during peak load. Sarah will write the automated API testing suite and load tests by Friday. I will configure the Docker Compose pipeline and verify FFmpeg audio extraction before next Monday.",
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "Speaker 1",
+      "start_time": 0.0,
+      "end_time": 7.595,
+      "text": "Good morning everyone. Today we need to finalize the backend architecture for MeetMind and confirm our API testing schedule.",
+      "sentiment": "neutral"
+    },
+    {
+      "index": 1,
+      "speaker": "Speaker 2",
+      "start_time": 8.045,
+      "end_time": 17.201,
+      "text": "I reviewed the database benchmarks. PostgreSQL with SQLAlchemy and FAISS vector indexing gave us fast query latency and clean migrations.",
+      "sentiment": "positive"
+    },
+    {
+      "index": 2,
+      "speaker": "Speaker 1",
+      "start_time": 17.651,
+      "end_time": 24.376,
+      "text": "Great, then we have decided to standardize on PostgreSQL and Redis with Celery for background audio jobs.",
+      "sentiment": "positive"
+    },
+    {
+      "index": 3,
+      "speaker": "Speaker 3",
+      "start_time": 24.826,
+      "end_time": 31.339,
+      "text": "One concern is that long video uploads over two hundred megabytes slowed down the local worker during peak load.",
+      "sentiment": "negative"
+    },
+    {
+      "index": 4,
+      "speaker": "Speaker 2",
+      "start_time": 31.789,
+      "end_time": 36.309,
+      "text": "Sarah will write the automated API testing suite and load tests by Friday.",
+      "sentiment": "neutral"
+    },
+    {
+      "index": 5,
+      "speaker": "Speaker 3",
+      "start_time": 36.759,
+      "end_time": 42.461,
+      "text": "I will configure the Docker Compose pipeline and verify FFmpeg audio extraction before next Monday.",
+      "sentiment": "neutral"
+    }
+  ],
+  "reference_summary": "The team reviewed database benchmarks and decided to standardize on PostgreSQL, Redis, and Celery for MeetMind's backend architecture while noting performance concerns for large uploads. Sarah was assigned API and load testing by Friday, and Speaker 3 will configure Docker Compose and FFmpeg by next Monday.",
+  "reference_entities": [
+    {
+      "text": "MeetMind",
+      "label": "ORG"
+    },
+    {
+      "text": "PostgreSQL",
+      "label": "TECH"
+    },
+    {
+      "text": "SQLAlchemy",
+      "label": "TECH"
+    },
+    {
+      "text": "FAISS",
+      "label": "TECH"
+    },
+    {
+      "text": "Redis",
+      "label": "TECH"
+    },
+    {
+      "text": "Celery",
+      "label": "TECH"
+    },
+    {
+      "text": "Sarah",
+      "label": "PERSON"
+    },
+    {
+      "text": "Friday",
+      "label": "DATE"
+    },
+    {
+      "text": "Docker",
+      "label": "TECH"
+    },
+    {
+      "text": "FFmpeg",
+      "label": "TECH"
+    },
+    {
+      "text": "next Monday",
+      "label": "DATE"
+    }
+  ],
+  "reference_decisions": [
+    "Standardize on PostgreSQL and Redis with Celery for background audio jobs."
+  ],
+  "reference_action_items": [
+    {
+      "description": "Write the automated API testing suite and load tests",
+      "assigned_to": "Sarah",
+      "deadline": "by Friday"
+    },
+    {
+      "description": "Configure the Docker Compose pipeline and verify FFmpeg audio extraction",
+      "assigned_to": "Speaker 3",
+      "deadline": "before next Monday"
+    }
+  ]
+}
